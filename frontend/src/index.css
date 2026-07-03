@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-clinic-mist text-clinic-ink font-body antialiased;
+}
+
+.dark body {
+  @apply bg-clinic-ink text-clinic-mist;
+}
+
+::selection {
+  background: #0f6e6a33;
+}
+
+.input {
+  @apply w-full px-3 py-2.5 rounded-lg border border-black/10 dark:border-white/10
+    bg-white dark:bg-clinic-tealDark/40 text-clinic-ink dark:text-clinic-mist
+    focus:border-clinic-teal outline-none text-sm;
+}
+
+/* Visible keyboard focus ring everywhere */
+:focus-visible {
+  outline: 2px solid #0f6e6a;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
